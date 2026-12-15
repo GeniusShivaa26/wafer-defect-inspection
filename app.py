@@ -13,10 +13,12 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "wafer_rf_model.joblib"
+FEATURES_CSV_PATH = BASE_DIR / "data" / "wafer_features.csv"
 SAMPLE_WAFERS_PATH = BASE_DIR / "samples" / "sample_wafers.pkl"
 SAMPLE_LOG_PATH = BASE_DIR / "data" / "sample_labview_log.csv"
 
@@ -54,8 +56,27 @@ extract_wafer_features = _features_mod.extract_wafer_features
 
 @st.cache_resource
 def load_model():
-    """Load the trained RandomForestClassifier from disk."""
-    return joblib.load(MODEL_PATH)
+    """Load the trained RandomForestClassifier, or train from CSV if missing."""
+    if MODEL_PATH.exists():
+        return joblib.load(MODEL_PATH)
+
+    if not FEATURES_CSV_PATH.exists():
+        raise FileNotFoundError(
+            f"Neither {MODEL_PATH} nor {FEATURES_CSV_PATH} was found."
+        )
+
+    df = pd.read_csv(FEATURES_CSV_PATH)
+    X = df[FEATURE_COLUMNS]
+    y = df["label"]
+    clf = RandomForestClassifier(
+        n_estimators=50,
+        max_depth=15,
+        class_weight="balanced",
+        random_state=42,
+        n_jobs=-1,
+    )
+    clf.fit(X, y)
+    return clf
 
 
 @st.cache_data
