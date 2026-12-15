@@ -1,0 +1,23 @@
+# Large dataset & archive files (> 50 MB)
+LSWMD.pkl
+LSWMD.pkl.zip
+*.zip
+*.pkl
+!samples/*.pkl
+
+# Large trained model artifact (> 50 MB; regenerate via `python 03_train_model.py`)
+models/*.joblib
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
