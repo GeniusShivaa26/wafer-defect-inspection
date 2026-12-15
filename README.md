@@ -1,5 +1,9 @@
 # Semiconductor Wafer Defect Inspection & Yield Dashboard
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://wafer-defect-inspection-kcaupsdbzwnzucygdnxzt3.streamlit.app/)
+
+**Live Demo:** [Wafer Defect Inspection Dashboard · Streamlit](https://wafer-defect-inspection-kcaupsdbzwnzucygdnxzt3.streamlit.app/)
+
 An end-to-end computer vision and machine learning pipeline for classifying semiconductor wafer map defect patterns from the **LSWMD (WM-811K)** dataset using OpenCV geometric feature engineering, a class-balanced Random Forest classifier, and an interactive Streamlit inspection dashboard with LabVIEW sensor log monitoring.
 
 ---
